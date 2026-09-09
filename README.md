@@ -301,7 +301,8 @@ Ensure `tsconfig.json` includes the generated `.intlayer` types:
     "module": "ESNext",
     "target": "ESNext",
     "skipLibCheck": true,
-    "strict": true
+    "strict": true,
+    "types": ["node"]
   },
   "include": ["**/*", ".intlayer/**/*.ts"],
   "exclude": ["node_modules"]

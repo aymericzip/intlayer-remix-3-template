@@ -325,7 +325,7 @@ export const renderLayout = ({
             </nav>
             <div class="controls">
               <div class="lang-switcher">
-                ${locales.map((loc) => {
+                ${locales.map((loc: Locale) => {
                   const targetPath =
                     currentPath === 'about'
                       ? routes.about.href()
