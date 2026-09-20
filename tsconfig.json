@@ -6,8 +6,17 @@
     "target": "ESNext",
     "skipLibCheck": true,
     "strict": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ],
+    "jsx": "react-jsx",
+    "jsxImportSource": "remix/ui"
   },
-  "include": ["**/*", ".intlayer/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "**/*",
+    ".intlayer/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }
