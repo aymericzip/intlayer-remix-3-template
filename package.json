@@ -4,19 +4,37 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "intlayer build",
-    "dev": "intlayer watch --with 'bun run --watch src/server.ts'",
+    "build": "intlayer build && npm run build:css && tsc --noEmit",
+    "build:css": "tailwindcss --input src/styles/app.css --output public/styles.css --minify",
+    "dev": "intlayer watch --with 'npm run dev:css' --with 'NODE_ENV=development bun --watch src/server.ts'",
+    "dev:css": "tailwindcss --input src/styles/app.css --output public/styles.css --watch",
+    "start": "NODE_ENV=production bun src/server.ts",
+    "start:live": "intlayer live 3207:4207 --with 'PORT=4207 npm run start'",
+    "typecheck": "tsc --noEmit",
+    "db:push": "bun db/push.ts",
+    "db:seed": "bun db/seed.ts",
     "i18n:fill": "intlayer fill",
-    "i18n:test": "intlayer test",
-    "start": "bun run src/server.ts"
+    "i18n:test": "intlayer test"
   },
   "dependencies": {
-    "intlayer": "latest",
-    "remix": "^3.0.0-rc.2",
-    "remix-intlayer": "latest"
+    "@intlayer/analytics": "canary",
+    "@intlayer/core": "canary",
+    "@intlayer/db": "canary",
+    "@intlayer/i18next": "canary",
+    "@intlayer/types": "canary",
+    "i18next": "27.2.16",
+    "intlayer": "canary",
+    "remix": "3.5.0",
+    "remix-intlayer": "canary",
+    "shiki": "4.8.2",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/node": "26.5.0",
-    "typescript": "6.0.3"
+    "@intlayer/ai": "canary",
+    "@tailwindcss/cli": "4.3.5",
+    "@types/bun": "1.5.0",
+    "@types/node": "^26",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
   }
 }

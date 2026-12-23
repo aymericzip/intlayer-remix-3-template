@@ -2,3 +2,5 @@ node_modules
 .intlayer
 dist
 .turbo
+
+public/styles.css

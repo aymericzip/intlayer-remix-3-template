@@ -1,0 +1,23 @@
+import { createAssetServer } from 'remix/assets';
+
+const isDevelopment = process.env.NODE_ENV !== 'production';
+
+/**
+ * Serves the browser modules: the client entries (`src/**\/public/**`), the
+ * browser entry, and the packages they import.
+ */
+export const assets = createAssetServer({
+  basePath: '/assets',
+  rootDir: process.cwd(),
+  mounts: {
+    app: 'src',
+    npm: 'node_modules',
+  },
+  allowFiles: ['src/entry.browser.ts', 'src/**/public/**'],
+  // `remix-intlayer` serves the analytics client entry
+  allowPackages: ['remix', 'remix-intlayer', 'shiki'],
+  denyFiles: ['src/**/*.test.*'],
+  watch: isDevelopment,
+  minify: !isDevelopment,
+  fingerprint: !isDevelopment,
+});
