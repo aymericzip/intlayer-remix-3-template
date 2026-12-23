@@ -4,7 +4,7 @@
   "bunVersion": "1.x",
   "functions": {
     "src/server.ts": {
-      "includeFiles": "{src,public,db,locales,locale-po,.intlayer,node_modules}/**"
+      "includeFiles": "{*.ts,*.json,{src,public,db,locales,locale-po,.intlayer,node_modules}/**}"
     }
   }
 }
