@@ -1,77 +1,43 @@
-# Intlayer showcase · Remix 3
+# Remix 3 + Intlayer template
 
-Every Intlayer feature in one [Remix 3](https://remix.run) page (one card per feature, 19
-locales), rendered on the server with `remix/component` and
-[`remix-intlayer`](https://intlayer.org/doc/environment/remix-3). No React:
-the interactive parts are client entries, and the regions the server computes
-again (a formatted amount, a database read) are frames.
+A Remix 3 app ready to translate: 19 languages, one URL per language, and a live demo of each Intlayer feature with its code next to it.
 
-## Stack
+[Live demo](https://remix-3.intlayer.org) · [Setup guide](https://intlayer.org/doc/environment/remix-3) · [Intlayer on GitHub](https://github.com/aymericzip/intlayer)
 
-- Remix 3.5 (`remix/router`, `remix/component`, `remix/assets`) on Bun 1.5
-- Tailwind CSS 4 (CLI), Shiki 4 (fine-grained: `shiki/core`, JavaScript engine)
-- Intlayer: `intlayer`, `remix-intlayer`, `@intlayer/db`
+## Get started
 
-## Commands
+You need [Bun](https://bun.sh).
 
 ```sh
-bun run dev         # dictionaries, CSS and server in watch mode on http://localhost:4207
-bun run build       # dictionaries, minified CSS, type check
-bun run start       # production server on http://localhost:4207 (after build)
-bun run start:live  # the same server behind `intlayer live` on http://localhost:3207
-bun run typecheck   # bun check
-bun run db:push     # push the Intlayer Database tables
-bun run db:seed     # create the demo blog posts
+git clone https://github.com/aymericzip/intlayer-remix-3-template.git my-app
+cd my-app
+bun install
+bun run dev
 ```
 
-## Environment
+Open <http://localhost:4207>.
 
-| Variable                                       | Used for                                                                                                       |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `PORT`                                         | Port of the server. Default `4207`                                                                             |
-| `SITE_URL`                                     | Absolute URLs: canonical, `hreflang`, Open Graph, `sitemap.xml`, `robots.txt`. Default `http://localhost:4207` |
-| `INTLAYER_CLIENT_ID`, `INTLAYER_CLIENT_SECRET` | Project access key: Live Content, database. Each card explains what to do without it                           |
-| `OPENAI_API_KEY`                               | `ai` block of `intlayer.config.ts` (AI commands of the CLI)                                                    |
+## Make it yours
 
-## Deploy
+| To                       | Do this                                                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Change a text            | Edit [`src/components/showcase.content.ts`](./src/components/showcase.content.ts), or any other `*.content` file |
+| Add or remove a language | Edit `locales` in [`intlayer.config.ts`](./intlayer.config.ts)                                                   |
+| Translate missing texts  | `bunx intlayer fill` ([AI provider setup](https://intlayer.org/doc/concept/cli/fill))                            |
 
-Remix 3 has no static export: the pages are rendered for each request, in the
-locale of the request. Deploy the app as a Bun server:
+The database, live content and analytics demos need an access key from [Intlayer Studio](https://studio.intlayer.org), set in `INTLAYER_CLIENT_ID` and `INTLAYER_CLIENT_SECRET`.
 
-1. `bun install && bun run build` (the server reads `.intlayer` and
-   `public/styles.css` at run time, keep both).
-2. `NODE_ENV=production SITE_URL=https://your.domain PORT=4207 bun src/server.ts`
-   on any host that runs Bun (a VPS, Fly.io, Railway, a Docker image based on
-   `oven/bun`), behind your proxy or CDN for TLS.
+## Why Intlayer
 
-In production the asset server minifies and fingerprints the browser modules.
+- Each component keeps its texts in a file beside it, and TypeScript flags a missing or misspelled key.
+- The build leaves out the texts your app never reads, so pages stay light.
+- Missing translations are filled by the AI provider you choose, with your own key.
 
-## How it is built
+[Read more about Intlayer](https://intlayer.org/doc/why)
 
-| Concern            | Where                                                                                                                                                            |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Locale routes      | `intlayer()` in `src/router.tsx`: `/fr/…` is served by the route `/…` in French, `/en/…` redirects to `/…`, an unknown path renders the 404                      |
-| Content            | `useIntlayer` and `useLocale` of `remix-intlayer` in server components, locale from the request (AsyncLocalStorage)                                              |
-| Interactivity      | Client entries in `public/` folders (`clientEntry`), served by `src/assets.ts`; they receive plain strings as props                                              |
-| Server regions     | `<Frame>`s whose `src` carries the state (`/demos/formatting?amount=…`); routes in `routes.demos`, frame requests only (`renderFragment`)                        |
-| Localized `<head>` | `src/views/ShowcaseHead.tsx` and `src/views/Document.tsx` (`lang`, `dir`); Remix updates them on client navigation                                               |
-| Sitemap and robots | `src/utils/siteFiles.ts`, routes `/sitemap.xml` and `/robots.txt`                                                                                                |
-| 404 page           | `src/views/NotFoundPage.tsx`, status 404, `noindex`, in the locale of the prefix                                                                                 |
-| Locale switch      | Links with `data-rmx-reset-scroll="manual"`: the page is swapped in place, scroll and hash kept. The link writes the cookie of `serializeLocaleCookies` on click |
-| Feature flags      | `intlayer()` gives `getFlag` the visitor of the request (cookie `INTLAYER_VISITOR`, `?intlayer_force`)                                                           |
-| Variants           | `setVariant()` in the route of a frame applies a variant to every `useIntlayer` of that request (`routes.demos.toneMessage`)                                     |
-| Analytics          | `<IntlayerAnalytics {...getAnalyticsProps()} />` in `src/views/Document.tsx`, goals with `useTracker` (`remix-intlayer/analytics`)                               |
-| Code highlighting  | Snippets highlighted on the server; long files of the Code tabs sent as text and highlighted in the browser (`<highlighted-code>`)                               |
+## Going further
 
-Pitfalls:
-
-- Read the HTML of an `md()` or `html()` node from `.value`: the node itself
-  displays the source.
-- In development the locale cookie is ignored on `/`: the `Accept-Language`
-  header of the browser decides. The production server keeps the choice.
-- The locale switch writes the cookie in the browser before it navigates
-  (`src/components/layout/localeSwitch.ts`). Without JavaScript, a link to
-  `/…` from `/fr/…` is redirected back to `/fr/…` by the stored cookie.
-- remix-intlayer has no editor client: the visual editor needs wrappers
-  around each rendered string and a client re-render on each edit, and the
-  pages are rendered on the server. The editor card says so.
+- [Step-by-step guide](https://intlayer.org/doc/environment/remix-3)
+- [Everything a content file can do](https://intlayer.org/doc/concept/content)
+- [Configuration options](https://intlayer.org/doc/concept/configuration)
+- [Discord](https://discord.gg/7uxamYVeCk) for questions, [GitHub issues](https://github.com/aymericzip/intlayer/issues) for bugs
