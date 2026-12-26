@@ -14,7 +14,7 @@ export const assets = createAssetServer({
     npm: 'node_modules',
   },
   allowFiles: ['src/entry.browser.ts', 'src/**/public/**'],
-  // `remix-intlayer` serves the analytics client entry
+  // `remix-intlayer` serves the analytics and editor client entries
   allowPackages: ['remix', 'remix-intlayer', 'shiki'],
   denyFiles: ['src/**/*.test.*'],
   watch: isDevelopment,
