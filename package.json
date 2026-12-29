@@ -19,20 +19,20 @@
     "i18n:test": "intlayer test"
   },
   "dependencies": {
-    "@intlayer/analytics": "canary",
-    "@intlayer/core": "canary",
-    "@intlayer/db": "canary",
-    "@intlayer/i18next": "canary",
-    "@intlayer/types": "canary",
+    "@intlayer/analytics": "latest",
+    "@intlayer/core": "latest",
+    "@intlayer/db": "latest",
+    "@intlayer/i18next": "latest",
+    "@intlayer/types": "latest",
     "i18next": "27.2.16",
-    "intlayer": "canary",
+    "intlayer": "latest",
     "remix": "3.5.0",
-    "remix-intlayer": "canary",
+    "remix-intlayer": "latest",
     "shiki": "4.8.2",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@intlayer/ai": "canary",
+    "@intlayer/ai": "latest",
     "@tailwindcss/cli": "4.3.5",
     "@types/bun": "1.5.0",
     "@types/node": "^26",
