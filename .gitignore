@@ -4,3 +4,6 @@ dist
 .turbo
 
 public/styles.css
+
+# Static export, see scripts/exportStaticSite.mjs
+dist-static

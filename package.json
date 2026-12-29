@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "intlayer build && npm run build:css && tsc --noEmit",
+    "build:static": "npm run build && node scripts/exportStaticSite.mjs --copy public -- bun src/server.ts",
     "build:css": "tailwindcss --input src/styles/app.css --output public/styles.css --minify",
     "dev": "intlayer watch --with 'bun run --parallel dev:css dev:server'",
     "dev:css": "tailwindcss --input src/styles/app.css --output public/styles.css --watch=always",
